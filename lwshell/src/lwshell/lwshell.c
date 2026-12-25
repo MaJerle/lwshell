@@ -140,7 +140,10 @@ prv_parse_input(lwshell_t* lwobj) {
             lwobj->argv[lwobj->argc++] = str; /* Set start of argument directly on character */
             while (*str != ' ' && *str != '\0') {
                 if (*str == '"') { /* Quote should not be here... */
-                    *str = '\0';   /* ...add NULL termination to end token */
+                    /* Invalid syntax: reject the whole command line */
+                    LWSHELL_OUTPUT(lwobj, "Invalid syntax\r\n");
+                    lwobj->argc = 0;
+                    return;
                 }
                 ++str;
             }
